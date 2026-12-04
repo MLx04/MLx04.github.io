@@ -577,6 +577,8 @@ if(!reduce)frame();
   function maskIP(ip){if(!ip)return'\u2014';if(ip.indexOf(':')>-1){var g=ip.split(':');return g.slice(0,2).join(':')+':****';}var p=ip.split('.');return p.length===4?(p[0]+'.'+p[1]+'.***.***'):ip;}
   function renderIP(){var e=document.getElementById('ip-val');if(e)e.textContent=fullIP?(masked?maskIP(fullIP):fullIP):'\u2026';}
   function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  var scrambleIv=null, RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function scrambleTo(el,target){if(scrambleIv)clearInterval(scrambleIv);var gl='0123456789ABCDEF!?#$%&*';var len=target.length,res=0;scrambleIv=setInterval(function(){var s='';for(var i=0;i<len;i++){var c=target.charAt(i);if(c==='.'||c===':'||c===' '){s+=c;continue;}s+=(i<res)?c:gl.charAt(Math.floor(Math.random()*gl.length));}el.textContent=s;res++;if(res>len){clearInterval(scrambleIv);scrambleIv=null;el.textContent=target;}},38);}
   function osName(){var u=navigator.userAgent,p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
     if(/Windows/i.test(u))return'Windows';if(/Android/i.test(u))return'Android';
     if(/iPhone|iPad|iPod/i.test(u))return'iOS';if(/Mac/i.test(u)||/Mac/i.test(p))return'macOS';
@@ -596,7 +598,7 @@ if(!reduce)frame();
     set('r-cookies',navigator.cookieEnabled?'enabled':'disabled');
   }catch(e){}
   var eye=document.getElementById('ip-eye'),info=document.getElementById('ip-info'),panel=document.getElementById('ip-panel');
-  if(eye)eye.addEventListener('click',function(){masked=!masked;renderIP();this.classList.toggle('on',!masked);});
+  if(eye)eye.addEventListener('click',function(){if(!fullIP)return;masked=!masked;this.classList.toggle('on',!masked);var el=document.getElementById('ip-val');if(!el)return;if(masked){if(scrambleIv){clearInterval(scrambleIv);scrambleIv=null;}el.textContent=maskIP(fullIP);}else if(RM){el.textContent=fullIP;}else{scrambleTo(el,fullIP);}});
   if(info)info.addEventListener('click',function(){var hid=panel.hasAttribute('hidden');if(hid)panel.removeAttribute('hidden');else panel.setAttribute('hidden','');this.classList.toggle('on',hid);});
   fetch('https://ipwho.is/').then(function(r){return r.json();}).then(function(d){
     if(!d||d.success===false)throw 0;
