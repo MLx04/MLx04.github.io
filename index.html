@@ -574,11 +574,11 @@ if(!reduce)frame();
 /* visitor IP bar — all client-side, nothing stored */
 (function(){
   var fullIP=null, masked=true;
-  function maskIP(ip){if(!ip)return'\u2014';if(ip.indexOf(':')>-1){var g=ip.split(':');return g.slice(0,2).join(':')+':****';}var p=ip.split('.');return p.length===4?(p[0]+'.'+p[1]+'.***.***'):ip;}
+  function maskIP(ip){if(!ip)return'\u2014';if(ip.indexOf(':')>-1){var g=ip.split(':');return g.slice(0,2).join(':')+':••••';}var p=ip.split('.');return p.length===4?(p[0]+'.'+p[1]+'.•••.•••'):ip;}
   function renderIP(){var e=document.getElementById('ip-val');if(e)e.textContent=fullIP?(masked?maskIP(fullIP):fullIP):'\u2026';}
   function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
   var scrambleIv=null, RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-  function scrambleTo(el,target){if(scrambleIv)clearInterval(scrambleIv);var gl='0123456789ABCDEF!?#$%&*';var len=target.length,res=0;scrambleIv=setInterval(function(){var s='';for(var i=0;i<len;i++){var c=target.charAt(i);if(c==='.'||c===':'||c===' '){s+=c;continue;}s+=(i<res)?c:gl.charAt(Math.floor(Math.random()*gl.length));}el.textContent=s;res++;if(res>len){clearInterval(scrambleIv);scrambleIv=null;el.textContent=target;}},38);}
+  function scrambleTo(el,target){if(scrambleIv)clearInterval(scrambleIv);var gl='0123456789ABCDEF#%&?@';var len=target.length,frame=0,TOTAL=40;scrambleIv=setInterval(function(){var s='';for(var i=0;i<len;i++){var c=target.charAt(i);if(c==='.'||c===':'||c===' '){s+=c;continue;}var reveal=5+Math.floor((i/len)*(TOTAL-9));s+=(frame>=reveal)?c:gl.charAt(Math.floor(Math.random()*gl.length));}el.textContent=s;frame++;if(frame>TOTAL){clearInterval(scrambleIv);scrambleIv=null;el.textContent=target;}},30);}
   function osName(){var u=navigator.userAgent,p=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
     if(/Windows/i.test(u))return'Windows';if(/Android/i.test(u))return'Android';
     if(/iPhone|iPad|iPod/i.test(u))return'iOS';if(/Mac/i.test(u)||/Mac/i.test(p))return'macOS';
