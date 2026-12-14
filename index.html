@@ -358,14 +358,32 @@ footer{position:relative;z-index:3;margin-top:110px;border-top:1px solid var(--l
 .hints button:hover{border-color:var(--accent);color:#fff}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,140%);transition:transform .5s var(--ease);display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:14px 18px;border-radius:16px;background:rgba(10,13,20,.96);border:1px solid var(--line2);box-shadow:0 24px 60px -16px rgba(0,0,0,.8);font-size:14px;color:#e6eaf1;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,calc(100% + 48px));opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .3s,visibility 0s .5s;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:14px 18px;border-radius:16px;background:rgba(10,13,20,.96);border:1px solid var(--line2);box-shadow:0 24px 60px -16px rgba(0,0,0,.8);font-size:14px;color:#e6eaf1;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .3s,visibility 0s}
 .toast b{color:var(--accent);font-family:var(--mono)}
 .toast a{color:var(--accent);font-family:var(--mono);font-size:12.5px;font-weight:700;white-space:nowrap}
 
 /* timeline line in experience */
 .xp{position:relative}
 
+
+/* phone polish */
+@media(max-width:560px){
+section{padding:76px 0 16px}
+.hero{padding:112px 0 48px}
+.status{font-size:10px;letter-spacing:.06em;padding-left:12px;padding-right:12px}
+.pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pill{padding:16px 15px}.pill .top{margin-bottom:16px}.pill h3{font-size:16px;margin-bottom:6px}.pill p{font-size:13px;line-height:1.5}
+.rv{transition-duration:.55s}.rv.d1,.rv.d2,.rv.d3,.rv.d4{transition-delay:0s}
+.role{padding:20px 18px}.role h3{font-size:19px}.role li{font-size:14px}
+.comp{padding:15px 16px}.ed{padding:18px;gap:14px}.ed h3{font-size:17px}
+.term .b{padding:14px 14px}.term .hints{gap:6px}
+.band{padding:34px 18px;border-radius:22px}.band .row{flex-direction:column;align-items:stretch}.band .btn{min-width:0;width:100%}
+.contact{margin-top:26px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:3px;column-gap:10px;padding:13px 16px}
+.crow .k{grid-column:1/-1;width:auto;font-size:10.5px}
+.crow a{font-size:13px;min-width:0;overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -907,7 +925,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let inp,hist=[],hi=0;
 function out(html,cls){const d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;tout.insertBefore(d,tout.lastElementChild);tout.scrollTop=tout.scrollHeight;}
 const L=(en,f)=>fr()?f:en;
-const SCAN=`<span class="c">Starting scan · Montréal, QC · 1 host up</span>
+const SCAN_W=`<span class="c">Starting scan · Montréal, QC · 1 host up</span>
 <span class="c">PORT      STATE     SERVICE</span>
 22/tcp    open      pentesting   <span class="hl">· HTB, TryHackMe</span>
 80/tcp    open      web-security <span class="hl">· Burp Suite</span>
@@ -915,6 +933,15 @@ const SCAN=`<span class="c">Starting scan · Montréal, QC · 1 host up</span>
 1337/tcp  open      ctf          <span class="hl">· PolyPwn, UnitedCTF, CyberSci</span>
 8443/tcp  filtered  bscp         <span class="c">· in progress</span>
 <span class="ok">Service detection done.</span>`;
+const SCAN_N=`<span class="c">Starting scan · Montréal, QC · 1 host up</span>
+<span class="c">PORT     SERVICE       NOTES</span>
+22/tcp   pentesting    <span class="hl">HTB, TryHackMe</span>
+80/tcp   web-security  <span class="hl">Burp Suite</span>
+443/tcp  sec-ops       <span class="hl">Genetec, GardaWorld</span>
+1337/tcp ctf           <span class="hl">PolyPwn, UnitedCTF</span>
+8443/tcp bscp          <span class="c">in progress</span>
+<span class="ok">Service detection done.</span>`;
+const SCAN=()=>tout.clientWidth<470?SCAN_N:SCAN_W;
 const CV=()=>fr()?'Mourad_Larwani_CV_FR.pdf':'Mourad_Larwani_CV_EN.pdf';
 const CMDS={
  help:()=>L(`<span class="k">whoami</span>   who I am        <span class="k">nmap</span>      what's open
@@ -933,7 +960,7 @@ Software engineering student @ UQAM · SOC operator @ GardaWorld
 Red by night, blue by day. Working toward the BSCP.`,`Mourad Larwani Abdouramane
 Étudiant en génie logiciel @ UQAM · Opérateur SOC @ GardaWorld
 Rouge le soir, bleu le jour. Je prépare la BSCP.`),
- nmap:()=>SCAN,
+ nmap:()=>SCAN(),
  ctf:()=>L(`PolyPwn 2026 ........ <span class="hl">16th / 56 teams</span> · HTB VIP+ voucher won
 EC-Council HackerVerse  AD · Journeyman · 2/3 solved
 CyberSci Regionals .. 2025 · 2026
@@ -1003,9 +1030,9 @@ function bootTerm(){
   document.querySelectorAll('#hints button').forEach(b=>b.addEventListener('click',()=>run(b.textContent)));
   /* first run: type the scan */
   const cmd='nmap -sV mourad-larwani.local';
-  if(reduce){out(`<span class="p">$</span> ${cmd}`);out(SCAN);out(`<span class="c">${L('# interactive: type help','# interactif : tape help')}</span>`);return}
+  if(reduce){out(`<span class="p">$</span> ${cmd}`);out(SCAN());out(`<span class="c">${L('# interactive: type help','# interactif : tape help')}</span>`);return}
   const d=document.createElement('div');tout.insertBefore(d,row);let i=0;
-  const ty=()=>{d.innerHTML=`<span class="p">$</span> ${cmd.slice(0,i)}`;if(i++<cmd.length)setTimeout(ty,38);else{setTimeout(()=>{out(SCAN);out(`<span class="c">${L('# interactive: type help','# interactif : tape help')}</span>`)},350)}};ty();}
+  const ty=()=>{d.innerHTML=`<span class="p">$</span> ${cmd.slice(0,i)}`;if(i++<cmd.length)setTimeout(ty,38);else{setTimeout(()=>{out(SCAN());out(`<span class="c">${L('# interactive: type help','# interactif : tape help')}</span>`)},350)}};ty();}
 const to=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){bootTerm();to.disconnect()}},{threshold:.3});
 to.observe(document.getElementById('term'));
 
