@@ -142,11 +142,13 @@ h1.glitch{animation:gl .5s steps(2) 1}@keyframes gl{0%{text-shadow:-3px 0 var(--
 .corner.tl{top:-12px;left:-12px;border-right:0;border-bottom:0;border-top-left-radius:6px}
 .corner.br{bottom:-12px;right:-12px;border-left:0;border-top:0;border-bottom-right-radius:6px}
 .halo{position:absolute;inset:-40px;z-index:-1;background:radial-gradient(closest-side,rgba(255,90,44,.18),transparent),radial-gradient(closest-side at 80% 80%,rgba(90,157,255,.16),transparent);filter:blur(10px)}
-.float{position:absolute;left:-34px;bottom:46px;z-index:3;display:flex;align-items:center;gap:12px;padding:12px 15px;border-radius:14px;background:rgba(9,12,19,.86);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+.float{position:relative;z-index:3;margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(9,12,19,.86);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
 .float .tile{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--blue);background:rgba(90,157,255,.12);border:1px solid rgba(90,157,255,.25)}
 .float b{display:block;font-size:13.5px;color:#fff;font-weight:600;line-height:1.3}
 .float small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted)}
-@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:56px}.hero{padding-top:130px}.visual{width:min(100%,360px)}.float{left:-10px}}
+.float .live{margin-left:auto;width:8px;height:8px;border-radius:50%;background:#6ad39a;box-shadow:0 0 0 0 rgba(106,211,154,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(106,211,154,.5)}70%{box-shadow:0 0 0 9px rgba(106,211,154,0)}100%{box-shadow:0 0 0 0 rgba(106,211,154,0)}}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:56px}.hero{padding-top:130px}.visual{width:min(100%,360px)}}
 @media(max-width:420px){.ctas{grid-template-columns:1fr}}
 
 /* stats */
@@ -468,6 +470,7 @@ footer{position:relative;z-index:3;margin-top:110px;border-top:1px solid var(--l
         <div class="float">
           <span class="tile"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
           <span><b><span data-l="en">SOC Operator</span><span data-l="fr">Opérateur SOC</span></b><small>GardaWorld · <span data-l="en">since Jun 2026</span><span data-l="fr">depuis juin 2026</span></small></span>
+          <span class="live" aria-hidden="true"></span>
         </div>
       </div>
     </div>
