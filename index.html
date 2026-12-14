@@ -28,7 +28,8 @@
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
+html{scroll-behavior:smooth;scroll-padding-top:110px;overflow-x:hidden}
+@supports(overflow:clip){html{overflow-x:clip}}
 body{margin:0;background:#05070b;color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 html[data-lang="en"] [data-l="fr"],html[data-lang="fr"] [data-l="en"]{display:none!important}
@@ -380,6 +381,8 @@ section{padding:76px 0 16px}
 .term .b{padding:14px 14px}.term .hints{gap:6px}
 .band{padding:34px 18px;border-radius:22px}.band .row{flex-direction:column;align-items:stretch}.band .btn{min-width:0;width:100%}
 .contact{margin-top:26px}
+.halo{inset:-14px}.corner.tl{top:-8px;left:-8px}.corner.br{bottom:-8px;right:-8px}
+.wrap,section,.hero,footer{max-width:100vw}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:3px;column-gap:10px;padding:13px 16px}
 .crow .k{grid-column:1/-1;width:auto;font-size:10.5px}
 .crow a{font-size:13px;min-width:0;overflow-wrap:anywhere}
